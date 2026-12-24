@@ -1,0 +1,47 @@
+# ============================================================================
+# vLLM Production Serving & Guided JSON Decoding Configuration
+# Can be passed directly to `vllm serve --config configs/vllm_serve.yaml`
+# or read by the Distill & Serve inference gateway.
+# ============================================================================
+
+model: "data/artifacts/qwen2.5-1.5b-triage-awq-int4"
+served_model_name: "qwen2.5-1.5b-triage-awq"
+host: "0.0.0.0"
+port: 8000
+
+# Engine & Memory Parameters
+quantization: "awq"
+dtype: "float16"
+max_model_len: 2048
+gpu_memory_utilization: 0.85
+max_num_seqs: 64
+max_num_batched_tokens: 4096
+enable_prefix_caching: true
+
+# Structured Output / Guided Decoding Parameters
+guided_decoding_backend: "outlines"
+enforce_json_schema: true
+
+# Default Sampling Parameters for Deterministic JSON Triage
+sampling_defaults:
+  temperature: 0.0
+  top_p: 1.0
+  max_tokens: 220
+
+# Dynamic LoRA Serving Alternative (if serving unmerged FP16 base + LoRA adapters)
+lora_config:
+  enable_lora: false
+  max_loras: 2
+  max_lora_rank: 32
+  lora_modules:
+    triage_v1: "data/artifacts/lora_adapter"
+
+# Cost & SLA assumptions used by benchmark calculator
+economics:
+  instance_type: "NVIDIA L4 (24GB VRAM)"
+  gpu_hourly_cost_usd: 0.80
+  target_p95_latency_ms: 120.0
+  teacher_baseline:
+    model_name: "gpt-4o-2024-08-06"
+    input_cost_per_1m_usd: 2.50
+    output_cost_per_1m_usd: 10.00

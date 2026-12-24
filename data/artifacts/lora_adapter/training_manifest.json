@@ -1,0 +1,26 @@
+{
+  "base_model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "base_parameters": 1543714304,
+  "honesty_notice": "Offline dry-run verification artifact. Run with `--backend hf` on a CUDA GPU to produce real LoRA safetensors weights.",
+  "is_synthetic_stub_artifact": true,
+  "lora_alpha": 32,
+  "lora_rank": 16,
+  "status": "completed_offline_stub",
+  "step_latency_ms": {
+    "dataset_validation_ms": 2.3644,
+    "parameter_accounting_ms": 0.0047
+  },
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "train_samples": 145,
+  "trainable_parameters": 18464768,
+  "trainable_percent": 1.1961,
+  "val_samples": 26
+}

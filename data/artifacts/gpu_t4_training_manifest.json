@@ -1,0 +1,33 @@
+{
+  "base_model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "epochs": 3,
+  "final_step_entropy": 0.925224,
+  "final_step_mean_token_accuracy": 0.809103,
+  "final_step_training_loss": 0.834362,
+  "final_step_validation_loss": 0.836831,
+  "gpu_device": "Tesla T4",
+  "is_synthetic_stub_artifact": false,
+  "step_15_metrics": {
+    "entropy": 1.48736,
+    "mean_token_accuracy": 0.745183,
+    "num_tokens": 66188,
+    "training_loss": 1.611702,
+    "validation_loss": 1.268153
+  },
+  "step_30_metrics": {
+    "entropy": 0.925224,
+    "mean_token_accuracy": 0.809103,
+    "num_tokens": 127797,
+    "training_loss": 0.834362,
+    "validation_loss": 0.836831
+  },
+  "step_latency_ms": {
+    "dataset_load_ms": 183.6767,
+    "model_and_tokenizer_init_ms": 5089.7277,
+    "sft_training_loop_ms": 142423.6583
+  },
+  "status": "completed_hf_gpu",
+  "total_steps": 30,
+  "total_tokens_trained": 127797,
+  "train_loss": 1.7727
+}

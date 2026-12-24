@@ -1,0 +1,19 @@
+{
+  "base_model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "calibration_samples_loaded": 128,
+  "compression_ratio_x": 3.15,
+  "estimated_fp16_vram_gb": 3.09,
+  "estimated_quantized_vram_gb": 0.98,
+  "honesty_notice": "Offline dry-run quantization manifest. Run with `--backend hf` on a CUDA GPU with `autoawq` installed to export real AWQ INT4 safetensors.",
+  "is_synthetic_stub_artifact": true,
+  "kernel_version": "GEMM",
+  "q_group_size": 128,
+  "quantization_method": "awq",
+  "source_adapter_dir": "data/artifacts/lora_adapter",
+  "status": "completed_offline_stub",
+  "step_latency_ms": {
+    "adapter_verification_ms": 0.1065,
+    "calibration_data_sampling_ms": 1.5909
+  },
+  "w_bit": 4
+}

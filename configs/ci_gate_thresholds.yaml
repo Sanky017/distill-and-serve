@@ -1,0 +1,29 @@
+# ============================================================================
+# CI Regression Gate Thresholds
+# Enforced by `distill-serve eval --check-gate` in GitHub Actions CI.
+# Any violation exits with return code 1 and prints a failure diagnostic table.
+# ============================================================================
+
+gate_name: "support-ticket-triage-distilled-v1-gate"
+
+quality_thresholds:
+  min_json_validity_rate: 0.98
+  min_schema_compliance_rate: 0.98
+  min_overall_macro_f1: 0.85
+  min_category_macro_f1: 0.85
+  min_urgency_macro_f1: 0.82
+  min_routing_team_macro_f1: 0.85
+  min_exact_match_rate: 0.72
+
+comparative_thresholds:
+  # Student must achieve at least +0.20 macro-F1 improvement over zero-shot 1.5B base
+  min_f1_lift_over_zeroshot_base: 0.20
+  # Student macro-F1 may not drop more than 0.08 below the frontier teacher
+  max_f1_drop_vs_teacher: 0.08
+  # Student must achieve at least 0.85 category agreement with the teacher
+  min_teacher_category_agreement: 0.85
+
+latency_thresholds:
+  # Step-level latency ceiling for local prompt construction & schema validation
+  max_prompt_build_p95_ms: 10.0
+  max_parse_validate_p95_ms: 10.0

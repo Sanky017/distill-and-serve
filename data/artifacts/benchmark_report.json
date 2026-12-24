@@ -1,0 +1,113 @@
+{
+  "execution_mode": "OFFLINE_DETERMINISTIC_STUB",
+  "gold_set_size": 60,
+  "honesty_notice": "OFFLINE_DETERMINISTIC_STUB: Latency numbers reflect local in-process CPU stub execution (sub-millisecond) and NOT live GPU vLLM or network API calls. Token counts and $/1k request formulas are exact. Run with live vLLM and API endpoints per README.md to populate real hardware p95 latency in docs/RESULTS_TABLE_TEMPLATE.md.",
+  "models": [
+    {
+      "cost_per_1k_requests_usd": 1.909,
+      "cost_reduction_vs_teacher_x": 1.0,
+      "estimated_throughput_rps": 20000.0,
+      "exact_match_rate": 0.9833,
+      "is_synthetic_stub": true,
+      "json_validity_rate": 1.0,
+      "mean_completion_tokens": 78.0,
+      "mean_prompt_tokens": 451.6,
+      "model_name": "teacher-frontier-stub",
+      "overall_macro_f1": 0.975,
+      "p50_latency_ms": 0.0387,
+      "p95_latency_ms": 0.0618,
+      "p99_latency_ms": 0.0978,
+      "serving_stack": "Frontier Teacher API (gpt-4o-2024-08-06)",
+      "step_p95_breakdown_ms": {
+        "inference_p95_ms": 0.0429,
+        "parse_validate_p95_ms": 0.0102,
+        "prompt_build_p95_ms": 0.0035
+      }
+    },
+    {
+      "cost_per_1k_requests_usd": 0.0127,
+      "cost_reduction_vs_teacher_x": 150.31,
+      "estimated_throughput_rps": 20000.0,
+      "exact_match_rate": 0.55,
+      "is_synthetic_stub": true,
+      "json_validity_rate": 0.9167,
+      "mean_completion_tokens": 78.2,
+      "mean_prompt_tokens": 451.6,
+      "model_name": "base-1.5b-zeroshot-stub",
+      "overall_macro_f1": 0.6826,
+      "p50_latency_ms": 0.0385,
+      "p95_latency_ms": 0.066,
+      "p99_latency_ms": 0.0866,
+      "serving_stack": "vLLM FP16 (Qwen2.5-1.5B Zero-Shot)",
+      "step_p95_breakdown_ms": {
+        "inference_p95_ms": 0.0562,
+        "parse_validate_p95_ms": 0.0099,
+        "prompt_build_p95_ms": 0.0035
+      }
+    },
+    {
+      "cost_per_1k_requests_usd": 0.0211,
+      "cost_reduction_vs_teacher_x": 90.47,
+      "estimated_throughput_rps": 18018.02,
+      "exact_match_rate": 0.5833,
+      "is_synthetic_stub": true,
+      "json_validity_rate": 0.9667,
+      "mean_completion_tokens": 78.3,
+      "mean_prompt_tokens": 905.8,
+      "model_name": "base-1.5b-fewshot-stub",
+      "overall_macro_f1": 0.8081,
+      "p50_latency_ms": 0.0532,
+      "p95_latency_ms": 0.0862,
+      "p99_latency_ms": 0.1002,
+      "serving_stack": "vLLM FP16 (Qwen2.5-1.5B 3-Shot)",
+      "step_p95_breakdown_ms": {
+        "inference_p95_ms": 0.0498,
+        "parse_validate_p95_ms": 0.0082,
+        "prompt_build_p95_ms": 0.0256
+      }
+    },
+    {
+      "cost_per_1k_requests_usd": 0.0064,
+      "cost_reduction_vs_teacher_x": 298.28,
+      "estimated_throughput_rps": 20000.0,
+      "exact_match_rate": 0.9833,
+      "is_synthetic_stub": true,
+      "json_validity_rate": 1.0,
+      "mean_completion_tokens": 78.0,
+      "mean_prompt_tokens": 113.4,
+      "model_name": "student-lora-filtered-stub",
+      "overall_macro_f1": 0.9733,
+      "p50_latency_ms": 0.0377,
+      "p95_latency_ms": 0.0505,
+      "p99_latency_ms": 0.0815,
+      "serving_stack": "vLLM FP16 + LoRA (r=16, Filtered SFT)",
+      "step_p95_breakdown_ms": {
+        "inference_p95_ms": 0.0415,
+        "parse_validate_p95_ms": 0.0092,
+        "prompt_build_p95_ms": 0.0033
+      }
+    },
+    {
+      "cost_per_1k_requests_usd": 0.0064,
+      "cost_reduction_vs_teacher_x": 298.28,
+      "estimated_throughput_rps": 20000.0,
+      "exact_match_rate": 0.9,
+      "is_synthetic_stub": true,
+      "json_validity_rate": 1.0,
+      "mean_completion_tokens": 78.0,
+      "mean_prompt_tokens": 113.4,
+      "model_name": "student-lora-awq-int4-stub",
+      "overall_macro_f1": 0.9517,
+      "p50_latency_ms": 0.0368,
+      "p95_latency_ms": 0.0573,
+      "p99_latency_ms": 0.078,
+      "serving_stack": "vLLM AWQ INT4 + Guided JSON (Distilled)",
+      "step_p95_breakdown_ms": {
+        "inference_p95_ms": 0.0406,
+        "parse_validate_p95_ms": 0.0086,
+        "prompt_build_p95_ms": 0.003
+      }
+    }
+  ],
+  "teacher_baseline_model": "teacher-frontier-stub"
+}

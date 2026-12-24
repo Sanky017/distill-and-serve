@@ -1,0 +1,36 @@
+{
+  "acceptance_rate": 0.7125,
+  "category_distribution": {
+    "account_management": 28,
+    "api_and_rate_limits": 19,
+    "auth_and_sso": 19,
+    "billing_and_invoicing": 20,
+    "data_pipeline_outage": 28,
+    "feature_request": 19,
+    "sdk_and_integration": 20,
+    "security_and_compliance": 18
+  },
+  "rejected_class_rebalance_cap": 0,
+  "rejected_domain_inconsistency": 8,
+  "rejected_gold_leakage_or_near_duplicate": 37,
+  "rejected_input_hygiene_or_length": 5,
+  "rejected_invalid_json_or_schema": 12,
+  "rejected_low_teacher_confidence": 7,
+  "step_latency_ms": {
+    "stage1_2_schema_and_hygiene_ms": 1.9033,
+    "stage3_4_domain_and_confidence_ms": 0.0865,
+    "stage5_decontamination_and_dedup_ms": 125.9963,
+    "stage6_rebalance_and_split_ms": 0.2117
+  },
+  "synthetic_data_warning": "SYNTHETIC_DATASET: Generated via teacher distillation pipeline. Verified zero overlap against gold evaluation set.",
+  "total_accepted": 171,
+  "total_raw_candidates": 240,
+  "train_split_count": 145,
+  "urgency_distribution": {
+    "p0_critical": 33,
+    "p1_high": 19,
+    "p2_medium": 87,
+    "p3_low": 32
+  },
+  "val_split_count": 26
+}

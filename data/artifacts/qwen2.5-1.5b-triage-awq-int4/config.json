@@ -1,0 +1,11 @@
+{
+  "is_synthetic_stub_artifact": true,
+  "model_type": "qwen2",
+  "quantization_config": {
+    "bits": 4,
+    "group_size": 128,
+    "quant_method": "awq",
+    "version": "GEMM",
+    "zero_point": true
+  }
+}

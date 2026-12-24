@@ -1,0 +1,18 @@
+# ============================================================================
+# Post-Training Quantization Configuration (Merge LoRA + AWQ 4-bit / NF4)
+# ============================================================================
+
+base_model_id: "Qwen/Qwen2.5-1.5B-Instruct"
+lora_adapter_dir: "data/artifacts/lora_adapter"
+merged_fp16_output_dir: "data/artifacts/qwen2.5-1.5b-triage-merged-fp16"
+quantized_output_dir: "data/artifacts/qwen2.5-1.5b-triage-awq-int4"
+
+quantization:
+  method: "awq"             # Supported: "awq" | "bnb_nf4" | "gguf_q4_k_m"
+  w_bit: 4
+  q_group_size: 128
+  zero_point: true
+  version: "GEMM"           # GEMM kernel for vLLM low-batch/high-throughput serving
+  calibration_data_path: "data/synthetic/train_filtered.jsonl"
+  calibration_samples: 128
+  max_calib_seq_len: 1024

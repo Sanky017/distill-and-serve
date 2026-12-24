@@ -1,0 +1,25 @@
+{
+  "backend_is_synthetic_stub": true,
+  "concurrency": 16,
+  "duration_s": 0.319,
+  "execution_mode": "LOCAL_SANDBOX_STUB",
+  "latency_ms": {
+    "max": 21.731,
+    "mean": 12.252,
+    "p50": 12.253,
+    "p90": 15.669,
+    "p95": 18.518,
+    "p99": 20.654
+  },
+  "note": "Latency of the locally running gateway. With the deterministic stub backend this measures gateway overhead + stub compute on CPU, not model inference.",
+  "requests": 400,
+  "server_or_network_errors": 0,
+  "status_codes": {
+    "200": 400
+  },
+  "success": 400,
+  "success_rate": 1.0,
+  "target": "http://127.0.0.1:8082",
+  "throttled_429": 0,
+  "throughput_rps": 1252.43
+}

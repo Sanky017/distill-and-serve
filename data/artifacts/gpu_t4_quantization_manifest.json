@@ -1,0 +1,12 @@
+{
+  "base_model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "gpu_device": "Tesla T4",
+  "is_synthetic_stub_artifact": false,
+  "output_dir": "data/artifacts/qwen2.5-1.5b-triage-awq-int4",
+  "quantization_method": "bnb_nf4",
+  "status": "completed_hf_gpu",
+  "step_latency_ms": {
+    "lora_merge_and_unload_ms": 32150.5418,
+    "quantization_calibration_ms": 33819.2694
+  }
+}
